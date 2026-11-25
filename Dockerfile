@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl-dev \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-install -j$(nproc) curl \
-    && pecl install mongodb \
+    && pecl install mongodb-2.5.4 \
     && docker-php-ext-enable mongodb
 
 RUN a2enmod rewrite
@@ -47,4 +47,10 @@ COPY --from=builder /app/vendor /var/www/html/vendor
 COPY . /var/www/html/
 
 RUN chown -R www-data:www-data /var/www/html
+
+COPY docker/entrypoint.sh /usr/local/bin/app-entrypoint.sh
+RUN chmod 755 /usr/local/bin/app-entrypoint.sh
+
 EXPOSE 80
+ENTRYPOINT ["app-entrypoint.sh"]
+CMD ["apache2-foreground"]

@@ -56,7 +56,11 @@ COLLECTION_NAME=harvests
 COLLECTION_USERS=members
 COLLECTION_SETTINGS=settings
 MONGO_URI=mongodb://mongodb:111111
+APP_AUTH_USER=login
+APP_AUTH_PASSWORD=strong-password
 ```
+ *Note: `APP_AUTH_USER` and `APP_AUTH_PASSWORD` are required: the whole application is protected by HTTP Basic authentication and the app container refuses to start without them.*
+
  *Note: In a Docker Compose network, use mongodb (the service name) as the hostname instead of localhost.*
 
 **Data initialization**

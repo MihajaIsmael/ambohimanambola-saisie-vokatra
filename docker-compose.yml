@@ -21,11 +21,11 @@ services:
     restart: always
 
   mongodb:
-    image: mongo:latest
+    image: mongo:8.2
     container_name: saisie_vokatra_mongo
     restart: always
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
       - MONGO_INITDB_DATABASE=${DB_NAME}
     volumes:
